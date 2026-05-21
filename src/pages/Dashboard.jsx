@@ -66,7 +66,10 @@ function Particle({ style }) {
       borderRadius: "50%",
       background: COLORS.glow,
       opacity: 0.6,
-      animation: `floatUp ${3 + Math.random() * 4}s linear infinite`,
+      animationName: "floatUp",
+      animationDuration: `${3 + Math.random() * 4}s`,
+      animationTimingFunction: "linear",
+      animationIterationCount: "infinite",
       ...style,
     }} />
   );
@@ -139,7 +142,7 @@ function StatCard({ icon, value, label, color }) {
   );
 }
 
-export default function EcoQuestPlatform() {
+export default function Dashboard() {
   const [activeTab, setActiveTab] = useState("dashboard");
   const [factIdx, setFactIdx] = useState(0);
   const [selectedQuest, setSelectedQuest] = useState(null);
